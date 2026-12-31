@@ -1,1 +1,72 @@
-сукаблять.net
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>СУКА БЛЯТЬ</title>
+  <meta name="description" content="СУКА БЛЯТЬ — советский плакат в стиле вырезной бумаги.">
+  <meta name="theme-color" content="#c9241b">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23c9241b'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23151210' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="стиль.css">
+</head>
+<body>
+  <!-- Доступный заголовок входной страницы -->
+  <h1 class="скрыто">СУКА БЛЯТЬ</h1>
+
+  <!-- Главная сцена входной страницы: ровный красный бумажный фон и раздельные изображения -->
+  <main id="плакат" class="плакат">
+    <!-- Отдельное прозрачное изображение: огромный серп и молот -->
+    <img
+      class="эмблема"
+      src="серп-и-молот.svg"
+      alt="Серп и молот"
+      width="420"
+      height="420"
+      fetchpriority="high"
+      decoding="async"
+    >
+
+    <!-- Интерактивный вход на сайт: кликабельный огромный наклонный логотип -->
+    <a
+      id="вход"
+      class="кнопка-логотип"
+      href="#вход"
+      aria-label="СУКА БЛЯТЬ — войти на сайт"
+    >
+      <img
+        class="логотип"
+        src="логотип.svg"
+        alt="СУКА БЛЯТЬ"
+        width="1145"
+        height="570"
+        fetchpriority="high"
+        decoding="async"
+      >
+    </a>
+
+    <!-- Тактильная зернистость красной цветной бумаги поверх всей страницы -->
+    <svg class="слой-бумага" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <filter id="фактура-бумаги">
+          <feTurbulence type="fractalNoise" baseFrequency="0.88" numOctaves="4" stitchTiles="stitch" result="волокно"/>
+          <feColorMatrix type="saturate" values="0"/>
+          <feComponentTransfer>
+            <feFuncR type="linear" slope="1.24" intercept="-0.12"/>
+            <feFuncG type="linear" slope="1.24" intercept="-0.12"/>
+            <feFuncB type="linear" slope="1.24" intercept="-0.12"/>
+          </feComponentTransfer>
+        </filter>
+      </defs>
+      <rect width="100%" height="100%" filter="url(#фактура-бумаги)"/>
+    </svg>
+
+    <!-- Лёгкое затемнение по краям бумажного листа -->
+    <div class="виньетка" aria-hidden="true"></div>
+
+    <!-- Чистая тонкая печатная рамка плаката -->
+    <div class="рамка-плаката" aria-hidden="true"></div>
+  </main>
+
+  <script src="логика.js" defer></script>
+</body>
+</html>
